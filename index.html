@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Finance Pro V5</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- =========================
+     الصفحة الرئيسية
+========================= -->
+
+<section id="home" class="page active">
+
+
+<header class="top">
+
+<div>
+
+<h2>
+مرحباً 👋
+</h2>
+
+<p>
+إدارتك المالية الذكية
+</p>
+
+</div>
+
+
+<div class="profile">
+💰
+</div>
+
+
+</header>
+
+
+
+
+
+<div class="balance-card">
+
+<p>
+الرصيد الحقيقي
+</p>
+
+
+<h1 id="remaining">
+0 ريال
+</h1>
+
+
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+
+
+<div class="details">
+
+
+<div>
+
+<span>
+الدخل
+</span>
+
+<b id="salary">
+0 ريال
+</b>
+
+</div>
+
+
+
+
+<div>
+
+<span>
+المصروفات
+</span>
+
+<b id="expenses">
+0 ريال
+</b>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="cards">
+
+
+<div class="small-card">
+
+<h3>
+📋 الالتزامات
+</h3>
+
+<p>
+
+<span id="commitmentCount">
+0
+</span>
+
+التزامات
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="small-card">
+
+<h3>
+💳 مصروفات الشهر
+</h3>
+
+
+<p id="monthExpense">
+
+0 ريال
+
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</section>
+<!-- =========================
+     صفحة الالتزامات
+========================= -->
+
+<section id="commitments" class="page">
+
+
+<h2>
+📋 الالتزامات
+</h2>
+
+
+
+<div class="form">
+
+
+<input 
+id="commitmentName"
+placeholder="اسم الالتزام">
+
+
+
+<input
+id="commitmentAmount"
+type="number"
+placeholder="المبلغ">
+
+
+
+<button onclick="saveCommitment()">
+
+➕ إضافة التزام
+
+</button>
+
+
+</div>
+
+
+
+<div id="commitmentList"></div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     صفحة المصروفات التفصيلية
+========================= -->
+
+
+<section id="expensesPage" class="page">
+
+
+<h2>
+💳 تتبع المصروفات
+</h2>
+
+
+
+
+<div class="summary">
+
+
+<p>
+إجمالي المصروفات
+</p>
+
+
+<b id="totalExpenses">
+0 ريال
+</b>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="form">
+
+
+<label>
+التصنيف
+</label>
+
+
+<select id="expenseCategory">
+
+
+<option value="🍔 طعام">
+🍔 طعام
+</option>
+
+
+<option value="⛽ مواصلات">
+⛽ مواصلات
+</option>
+
+
+<option value="🛒 تسوق">
+🛒 تسوق
+</option>
+
+
+<option value="🧾 فواتير">
+🧾 فواتير
+</option>
+
+
+<option value="🏥 صحة">
+🏥 صحة
+</option>
+
+
+<option value="🎮 ترفيه">
+🎮 ترفيه
+</option>
+
+
+<option value="✈️ سفر">
+✈️ سفر
+</option>
+
+
+<option value="📦 أخرى">
+📦 أخرى
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<label>
+وصف المصروف
+</label>
+
+
+<input
+id="expenseDescription"
+placeholder="مثال: غداء مطعم">
+
+
+
+
+
+
+
+
+<label>
+المبلغ
+</label>
+
+
+<input
+id="expenseAmount"
+type="number"
+placeholder="50">
+
+
+
+
+
+
+
+
+<label>
+طريقة الدفع
+</label>
+
+
+<select id="paymentMethod">
+
+
+<option>
+💵 نقدي
+</option>
+
+
+<option>
+💳 بطاقة
+</option>
+
+
+<option>
+🏦 تحويل
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+
+<label>
+المكان
+</label>
+
+
+<input
+id="expenseLocation"
+placeholder="مثال: مطعم أو متجر">
+
+
+
+
+
+
+
+
+<label>
+التاريخ
+</label>
+
+
+<input
+id="expenseDate"
+type="date">
+
+
+
+
+
+
+
+
+<label>
+ملاحظات
+</label>
+
+
+<textarea
+id="expenseNotes"
+placeholder="ملاحظات إضافية">
+</textarea>
+
+
+
+
+
+
+
+
+<button onclick="saveExpenseDetails()">
+
+➕ حفظ المصروف
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div id="expenseList"></div>
+
+
+
+</section>
+<!-- =========================
+     صفحة التقارير
+========================= -->
+
+
+<section id="reports" class="page">
+
+
+<h2>
+📊 التحليل المالي
+</h2>
+
+
+
+<div class="report-card">
+
+
+<p>
+الدخل الشهري
+</p>
+
+
+<b id="reportSalary">
+0 ريال
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="report-card">
+
+
+<p>
+إجمالي الالتزامات
+</p>
+
+
+<b id="reportCommitments">
+0 ريال
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="report-card">
+
+
+<p>
+إجمالي المصروفات
+</p>
+
+
+<b id="reportExpenses">
+0 ريال
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="report-card">
+
+
+<p>
+المتبقي
+</p>
+
+
+<b id="reportRemaining">
+0 ريال
+</b>
+
+
+</div>
+
+
+
+
+
+<div class="report-card">
+
+
+<p>
+أكثر تصنيف صرفاً
+</p>
+
+
+<b id="topCategory">
+لا يوجد
+</b>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     صفحة الإعدادات
+========================= -->
+
+
+<section id="settings" class="page">
+
+
+<h2>
+⚙ الإعدادات
+</h2>
+
+
+
+
+<div class="settings-card">
+
+
+<h3>
+💰 الراتب الشهري
+</h3>
+
+
+<input
+id="salaryInput"
+type="number"
+placeholder="أدخل الراتب">
+
+
+
+<button onclick="saveSalary()">
+
+حفظ الراتب
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="settings-card">
+
+
+<h3>
+🗑 إدارة البيانات
+</h3>
+
+
+<button onclick="clearAllData()">
+
+حذف جميع البيانات
+
+</button>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+     القائمة السفلية
+========================= -->
+
+
+<nav class="bottom-nav">
+
+
+
+<button onclick="showPage('home')">
+
+🏠
+<br>
+الرئيسية
+
+</button>
+
+
+
+
+
+<button onclick="showPage('commitments')">
+
+📋
+<br>
+التزامات
+
+</button>
+
+
+
+
+
+<button class="add"
+onclick="showPage('expensesPage')">
+
++
+
+</button>
+
+
+
+
+
+<button onclick="showPage('reports')">
+
+📊
+<br>
+تقارير
+
+</button>
+
+
+
+
+
+<button onclick="showPage('settings')">
+
+⚙
+<br>
+إعدادات
+
+</button>
+
+
+
+</nav>
+
+
+
+
+
+</div>
+
+
+
+
+<script src="app.js"></script>
+
+
+</body>
+
+
+</html>
